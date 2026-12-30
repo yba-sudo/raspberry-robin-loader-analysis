@@ -1,0 +1,20 @@
+title: Defender Exclusion Written Through Policy Registry Key
+id: b3a7e9d4-51c6-4f2e-8d0b-7c9e4a6f1258
+status: experimental
+description: Detects Microsoft Defender exclusions set as policy values, as found with the analysed loader.
+author: Yassine Ben Amara
+date: 2026-12-29
+tags:
+    - attack.t1685
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+        TargetObject|contains:
+            - '\SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions\Paths\'
+            - '\SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions\Processes\'
+    condition: selection
+falsepositives:
+    - Exclusions deployed by an administrator through Group Policy
+level: medium

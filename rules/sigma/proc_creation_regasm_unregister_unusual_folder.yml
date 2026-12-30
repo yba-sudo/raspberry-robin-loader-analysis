@@ -1,0 +1,28 @@
+title: RegAsm Unregister Of DLL From Unusual Folder
+id: 6d1f0c52-8f0e-4c1b-9a57-2b7d0e1f9a34
+status: experimental
+description: Detects RegAsm unregistering a DLL stored in folders used by the analysed loader and by samples described by TEHTRIS.
+author: Yassine Ben Amara
+date: 2026-12-29
+tags:
+    - attack.t1218.009
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        - Image|endswith: '\RegAsm.exe'
+        - OriginalFileName: 'RegAsm.exe'
+    selection_flag:
+        CommandLine|contains:
+            - ' /u'
+            - ' -u'
+    selection_path:
+        CommandLine|contains:
+            - '\Common Files\'
+            - '\ProgramData\'
+            - '\AppData\Local\'
+    condition: all of selection_*
+falsepositives:
+    - Uninstallers of software that registers .NET COM components
+level: high

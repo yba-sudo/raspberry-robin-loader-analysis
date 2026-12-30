@@ -1,0 +1,11 @@
+type,value,description
+sha256,5c5f02d21995bcaa94b3a0ff9134cabfdac58ace5de055ccb884b22662d27e8c,Main DLL icaurkexplort_ni.dll
+sha1,5a5383129d6b8cc85cc75d31946c4dfd7f26419c,Main DLL icaurkexplort_ni.dll
+md5,f814556ed1b549fc904142ada7685549,Main DLL icaurkexplort_ni.dll
+sha256,1b769784ae65c72958e5f7e327db373eecee330f18d84b25d012e7871e32da4bf,Companion file CVHL8t_CjnW400.shx
+sha256,9124485f346a8b24ef76cd416d26666f6f6ef109d82919e3d3cdcf17746f2c91,Companion file Nlsws_Deviicaut.ncd
+sha256,f3d7f71afca02e846e4e09dd33b298a376a809fc5d5a2420911d53c025dc4bae,Companion file msdtScanterse_ni.rc (may change over time)
+folder,C:\Program Files (x86)\Common Files\TallGraph\PrntProrjder\,Malware folder (name likely differs on other computers)
+scheduled_task,\Microsoft\Windows\Application Experience\MicrosoftLR00,Persistence
+registry_key,HKLM\SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions,Location of the Defender exclusions (legitimate key; review its content)
+domain,3z[.]nu,Contacted by the related shortcut on port 8080 (not by the DLL)
